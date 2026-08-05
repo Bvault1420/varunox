@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -105,13 +106,14 @@ app.post('/api/reset', (req, res) => {
   res.json({ ok: true, sessionId: session.id, mode: session.mode });
 });
 
-// Serve built client in production
+// Serve built client in production (single-port: npm run build && npm start)
 const clientDist = path.resolve(__dirname, '../client/dist');
-app.use(express.static(clientDist));
-app.get(/^(?!\/api).*/, (req, res, next) => {
-  const index = path.join(clientDist, 'index.html');
-  res.sendFile(index, (err) => (err ? next() : undefined));
-});
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get(/^(?!\/api).*/, (_req, res) => {
+    res.sendFile(path.join(clientDist, 'index.html'));
+  });
+}
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n  JARVIS online → http://localhost:${PORT}`);
