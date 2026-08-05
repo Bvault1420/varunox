@@ -64,7 +64,7 @@ function parseIncomingMessage(text, currentMode) {
   // Modus: X
   const modusMatch = content.match(/^modus\s*:\s*([^\n]+)/i);
   if (modusMatch) {
-    const m = normalizeMode(modusMatch[1].split(/[—\-–]/[0]?.trim());
+    const m = normalizeMode(modusMatch[1].split(/[—\-–]/)[0]?.trim());
     if (m) {
       mode = m;
       meta.command = 'modus';
