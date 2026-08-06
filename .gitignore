@@ -1,0 +1,7 @@
+node_modules/
+jarvis/node_modules/
+jarvis/client/node_modules/
+jarvis/client/dist/
+.env
+*.log
+.DS_Store
