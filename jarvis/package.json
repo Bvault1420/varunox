@@ -5,12 +5,14 @@
   "type": "module",
   "description": "JARVIS — lokaler KI-Assistent mit Modi, Slash-Commands und Voice",
   "scripts": {
-    "dev": "concurrently -n server,client -c cyan,magenta \"npm run server\" \"npm run client\"",
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm run server:api\" \"npm run client\"",
     "server": "node server/index.js",
+    "server:api": "PORT=8787 node server/index.js",
     "server:watch": "nodemon server/index.js",
     "client": "npm run dev --prefix client",
     "build": "npm run build --prefix client",
-    "start": "node server/index.js",
+    "start": "npm run build && PORT=5173 node server/index.js",
+    "preview": "PORT=5173 node server/index.js",
     "postinstall": "npm install --prefix client"
   },
   "dependencies": {

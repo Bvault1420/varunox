@@ -16,7 +16,8 @@ dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const store = createSessionStore();
-const PORT = Number(process.env.PORT || 8787);
+// Default 5173 so Cursor VM preview tunnels hit the full app (UI + API)
+const PORT = Number(process.env.PORT || 5173);
 
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
